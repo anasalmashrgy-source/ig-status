@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>IG status</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0a0e15;color:#e8eef8}*{box-sizing:border-box}body{max-width:900px;margin:auto;padding:24px 16px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 16px}p{line-height:1.5}.muted,small{color:#9ba9bd}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}section{background:#141b27;border:1px solid #273246;border-radius:16px;padding:20px;margin:16px 0} .grid section{margin:0}.big{font-size:36px;font-weight:700}.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #263043}.good{color:#79e5b1}.warn{color:#f6bf74}progress{width:100%;height:12px;accent-color:#79e5b1}ul{padding-left:20px;line-height:1.8}button{font:inherit;background:#243348;color:inherit;border:1px solid #44546e;border-radius:8px;padding:8px 14px}#error{color:#ffb1aa}svg{width:100%;height:65px}time{font-variant-numeric:tabular-nums}
+</style>
+<header><h1>IG status</h1><p id="pc" class="muted">Waiting for status…</p><p id="updated" class="muted"></p><button id="refresh">Refresh</button><p id="error" role="status"></p></header>
+<main id="content"></main>
+<footer><p class="muted">Toronto time · Updates every minute · Private text is never shown.</p></footer>
+<script>
+const URL='https://raw.githubusercontent.com/anasalmashrgy-source/ig-status/data/status.json';
+let snapshot;
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const time=v=>v?new Date(v).toLocaleString('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Unknown';
+const label=s=>s.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+const section=(parent,title)=>{const n=el('section');n.append(el('h2',title));parent.append(n);return n};
+const row=(p,k,v)=>{const n=el('div',undefined,'row');n.append(el('span',k),el('span',String(v??'Unknown')));p.append(n)};
+function render(){
+ if(!snapshot)return;const d=snapshot,age=Math.max(0,(Date.now()-Date.parse(d.generated_at))/60000),off=age>12;
+ const pc=document.getElementById('pc');pc.textContent=off?'PC off since '+time(d.generated_at):'PC last seen '+Math.floor(age)+' min ago';pc.className=off?'warn':'good';
+ document.getElementById('updated').textContent='Last received snapshot: '+time(d.generated_at);
+ const main=document.getElementById('content');main.replaceChildren();
+ const f=section(main,'Followers');f.append(el('div',d.followers.count??'Unknown','big'));row(f,'Change over 7 days',d.followers.change_7d);row(f,'Goal by '+d.goal.deadline,'1,000');row(f,'Remaining',d.goal.remaining);row(f,'Needed each day',d.goal.daily_needed);
+ const bar=el('progress');bar.max=100;bar.value=Math.min(100,d.goal.percent??0);bar.setAttribute('aria-label','Follower goal');f.append(bar);row(f,'Goal reached',d.goal.percent===null?'Unknown':d.goal.percent+'%');
+ const trend=d.followers.trend||[];if(trend.length){const ul=el('ul');for(const p of trend)ul.append(el('li',p.date+': '+p.count));f.append(ul)}
+ const counts=section(main,'Activity');for(const [k,v] of Object.entries(d.counts.today)){row(counts,label(k),v+' today · '+d.counts.seven_days[k]+' in 7 days')}
+ counts.append(el('small','Counts come from available saved records.'));
+ const restriction=section(main,'Restriction');restriction.append(el('p',d.restriction_until?(Date.parse(d.restriction_until)>Date.now()?'Ends ':'Last ended ')+time(d.restriction_until):'No saved restriction'));
+ const grid=el('div',undefined,'grid');main.append(grid);for(const [name,b]of Object.entries(d.bots)){const s=section(grid,label(name));row(s,'State',off?'paused (PC off)':b.state);row(s,'Step',b.step);row(s,'Last activity',time(b.time));row(s,'Next activity',time(b.next_at));if(b.progress!==null){row(s,'Progress',typeof b.progress==='object'?Object.entries(b.progress).map(([k,v])=>label(k)+': '+v).join(' · '):b.progress)}for(const[k,v]of Object.entries(b.counts||{}))row(s,label(k),v)}
+ const cloud=section(main,'Cloud posting · GitHub');row(cloud,'State',d.cloud.paused?'Paused':'Runs independently of this PC');row(cloud,'Queued at last sync',d.cloud.queued);cloud.append(el('small','Estimated next slots from the last PC sync. Queue changes on GitHub are not live here.'));
+ const next=(d.cloud.next_at||[]).filter(v=>Date.parse(v)>Date.now());const ul=el('ul');for(const v of next)ul.append(el('li',time(v)));cloud.append(ul);if(!next.length)cloud.append(el('p','No future queue times in this snapshot.'));row(cloud,'Daily cloud schedule',(d.cloud.schedule_times||[]).join(' · ')||'Unknown');
+ const events=section(main,'Last 30 events');if(!d.events.length)events.append(el('p','No events saved yet.'));for(const e of [...d.events].reverse())row(events,time(e.time),label(e.bot)+' · '+label(e.kind)+(e.text?' · '+e.text:''));
+}
+async function refresh(){try{const response=await fetch(URL+'?t='+Date.now(),{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error();const data=await response.json();if(!data.generated_at||!data.bots||!data.followers||!data.goal||!data.cloud||!data.counts||!Array.isArray(data.events))throw Error();snapshot=data;render();document.getElementById('error').textContent=''}catch{document.getElementById('error').textContent='Could not refresh. Showing the last available snapshot.'}}
+document.getElementById('refresh').onclick=refresh;refresh();setInterval(refresh,60000);setInterval(render,15000);
+</script>
+</html>
