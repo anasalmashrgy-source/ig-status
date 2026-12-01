@@ -1,0 +1,391 @@
+{
+  "generated_at": "2026-12-06T17:27:52.635038+00:00",
+  "bots": {
+    "approval": {
+      "state": "waiting",
+      "step": "waiting for approval choices",
+      "time": "2026-12-01T20:31:01.837589+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "comments": {
+      "state": "paused",
+      "step": "paused by switch",
+      "time": "2026-12-06T17:26:31.086402+00:00",
+      "next_at": "2026-12-06T17:31:31.084895+00:00",
+      "progress": null,
+      "counts": {}
+    },
+    "daily_run": {
+      "state": "idle",
+      "step": "checking daily tasks",
+      "time": "2026-12-06T01:25:29.456815+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "dm_picker": {
+      "state": "stopped",
+      "step": "unknown",
+      "time": "2026-12-01T01:28:04.985393+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "dm_replies": {
+      "state": "paused",
+      "step": "paused by switch",
+      "time": "2026-12-06T17:27:15.879782+00:00",
+      "next_at": "2026-12-06T17:29:15.879782+00:00",
+      "progress": null,
+      "counts": {}
+    },
+    "follow": {
+      "state": "stopped",
+      "step": "stopped",
+      "time": "2026-12-06T17:15:08.353350+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "posting": {
+      "state": "waiting",
+      "step": "waiting for next run",
+      "time": "2026-12-06T17:27:33.811952+00:00",
+      "next_at": "2026-12-06T17:30:00+00:00",
+      "progress": null,
+      "counts": {}
+    },
+    "remix": {
+      "state": "stopped",
+      "step": "choosing clips for remix",
+      "time": "2026-12-06T01:20:29.526879+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "trial_watch": {
+      "state": "waiting",
+      "step": "waiting for next run",
+      "time": "2026-12-06T17:26:17.144941+00:00",
+      "next_at": "2026-12-06T17:31:17.144941+00:00",
+      "progress": null,
+      "counts": {}
+    },
+    "cloud_sync": {
+      "state": "error",
+      "step": "syncing cloud queue failed",
+      "time": "2026-12-06T17:20:03.900910+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "feed_scout": {
+      "state": "stopped",
+      "step": "reviewing reel idea",
+      "time": "2026-12-06T01:24:46.049406+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "reel_batch": {
+      "state": "stopped",
+      "step": "making next reel",
+      "time": "2026-12-05T00:39:31.424097+00:00",
+      "next_at": null,
+      "progress": null,
+      "counts": {}
+    },
+    "reel_maker": {
+      "state": "idle",
+      "step": "reel finished",
+      "time": "2026-12-05T00:41:03.643536+00:00",
+      "next_at": null,
+      "progress": {
+        "done": 1,
+        "total": 1
+      },
+      "counts": {}
+    }
+  },
+  "counts": {
+    "today": {
+      "follows": 0,
+      "unfollows": 0,
+      "comments": 0,
+      "dms": 0,
+      "replies": 0,
+      "posts": 0,
+      "trials": 0
+    },
+    "seven_days": {
+      "follows": 408,
+      "unfollows": 493,
+      "comments": 0,
+      "dms": 0,
+      "replies": 0,
+      "posts": 1,
+      "trials": 37
+    }
+  },
+  "events": [
+    {
+      "time": "2026-12-06T17:14:13.304019+00:00",
+      "bot": "trial_watch",
+      "kind": "waiting",
+      "text": "waiting for next run"
+    },
+    {
+      "time": "2026-12-06T17:15:03.343548+00:00",
+      "bot": "follow",
+      "kind": "working",
+      "text": "checking old follows"
+    },
+    {
+      "time": "2026-12-06T17:15:07.976279+00:00",
+      "bot": "follow",
+      "kind": "stopped",
+      "text": "stopped"
+    },
+    {
+      "time": "2026-12-06T17:15:14.888124+00:00",
+      "bot": "dm_replies",
+      "kind": "working",
+      "text": "checking new replies"
+    },
+    {
+      "time": "2026-12-06T17:15:14.890126+00:00",
+      "bot": "dm_replies",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:15:14.892126+00:00",
+      "bot": "dm_replies",
+      "kind": "paused",
+      "text": "paused by switch"
+    },
+    {
+      "time": "2026-12-06T17:19:15.810550+00:00",
+      "bot": "dm_replies",
+      "kind": "working",
+      "text": "checking new replies"
+    },
+    {
+      "time": "2026-12-06T17:19:15.811551+00:00",
+      "bot": "dm_replies",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:19:15.813553+00:00",
+      "bot": "dm_replies",
+      "kind": "paused",
+      "text": "paused by switch"
+    },
+    {
+      "time": "2026-12-06T17:20:03.765602+00:00",
+      "bot": "cloud_sync",
+      "kind": "working",
+      "text": "syncing cloud queue"
+    },
+    {
+      "time": "2026-12-06T17:20:03.767602+00:00",
+      "bot": "cloud_sync",
+      "kind": "working",
+      "text": "pull"
+    },
+    {
+      "time": "2026-12-06T17:20:03.900910+00:00",
+      "bot": "cloud_sync",
+      "kind": "error",
+      "text": "syncing cloud queue failed"
+    },
+    {
+      "time": "2026-12-06T17:21:15.155063+00:00",
+      "bot": "trial_watch",
+      "kind": "working",
+      "text": "reading follower count"
+    },
+    {
+      "time": "2026-12-06T17:21:15.575861+00:00",
+      "bot": "trial_watch",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:21:15.589918+00:00",
+      "bot": "trial_watch",
+      "kind": "waiting",
+      "text": "waiting for next run"
+    },
+    {
+      "time": "2026-12-06T17:21:15.820312+00:00",
+      "bot": "dm_replies",
+      "kind": "working",
+      "text": "checking new replies"
+    },
+    {
+      "time": "2026-12-06T17:21:15.825304+00:00",
+      "bot": "dm_replies",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:21:15.831841+00:00",
+      "bot": "dm_replies",
+      "kind": "paused",
+      "text": "paused by switch"
+    },
+    {
+      "time": "2026-12-06T17:23:15.838267+00:00",
+      "bot": "dm_replies",
+      "kind": "working",
+      "text": "checking new replies"
+    },
+    {
+      "time": "2026-12-06T17:23:15.840267+00:00",
+      "bot": "dm_replies",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:23:15.843777+00:00",
+      "bot": "dm_replies",
+      "kind": "paused",
+      "text": "paused by switch"
+    },
+    {
+      "time": "2026-12-06T17:25:15.848655+00:00",
+      "bot": "dm_replies",
+      "kind": "working",
+      "text": "checking new replies"
+    },
+    {
+      "time": "2026-12-06T17:25:15.849653+00:00",
+      "bot": "dm_replies",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:25:15.850652+00:00",
+      "bot": "dm_replies",
+      "kind": "paused",
+      "text": "paused by switch"
+    },
+    {
+      "time": "2026-12-06T17:26:15.829224+00:00",
+      "bot": "trial_watch",
+      "kind": "working",
+      "text": "reading follower count"
+    },
+    {
+      "time": "2026-12-06T17:26:17.144941+00:00",
+      "bot": "trial_watch",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:26:17.144941+00:00",
+      "bot": "trial_watch",
+      "kind": "waiting",
+      "text": "waiting for next run"
+    },
+    {
+      "time": "2026-12-06T17:27:15.857715+00:00",
+      "bot": "dm_replies",
+      "kind": "working",
+      "text": "checking new replies"
+    },
+    {
+      "time": "2026-12-06T17:27:15.859733+00:00",
+      "bot": "dm_replies",
+      "kind": "waiting",
+      "text": "waiting for next task"
+    },
+    {
+      "time": "2026-12-06T17:27:15.879782+00:00",
+      "bot": "dm_replies",
+      "kind": "paused",
+      "text": "paused by switch"
+    }
+  ],
+  "followers": {
+    "count": 410,
+    "change_7d": 149,
+    "trend": [
+      {
+        "date": "2026-11-29",
+        "count": 261
+      },
+      {
+        "date": "2026-11-30",
+        "count": 264
+      },
+      {
+        "date": "2026-12-01",
+        "count": 299
+      },
+      {
+        "date": "2026-12-02",
+        "count": 378
+      },
+      {
+        "date": "2026-12-03",
+        "count": 398
+      },
+      {
+        "date": "2026-12-04",
+        "count": 409
+      },
+      {
+        "date": "2026-12-05",
+        "count": 410
+      },
+      {
+        "date": "2026-12-06",
+        "count": 410
+      }
+    ]
+  },
+  "goal": {
+    "target": 1000,
+    "deadline": "2026-12-31",
+    "remaining": 590,
+    "percent": 41.0,
+    "daily_needed": 23.6
+  },
+  "restriction_until": "2026-12-04T10:41:47.093147+00:00",
+  "cloud": {
+    "paused": false,
+    "queued": 14,
+    "next_at": [
+      "2026-12-06T12:30:00-05:00",
+      "2026-12-06T14:00:00-05:00",
+      "2026-12-06T15:30:00-05:00",
+      "2026-12-06T17:00:00-05:00",
+      "2026-12-06T18:30:00-05:00",
+      "2026-12-06T20:00:00-05:00",
+      "2026-12-06T21:30:00-05:00",
+      "2026-12-07T08:00:00-05:00",
+      "2026-12-07T09:30:00-05:00",
+      "2026-12-07T11:00:00-05:00",
+      "2026-12-07T12:30:00-05:00",
+      "2026-12-07T14:00:00-05:00"
+    ],
+    "schedule_times": [
+      "08:00",
+      "09:30",
+      "11:00",
+      "12:30",
+      "14:00",
+      "15:30",
+      "17:00",
+      "18:30",
+      "20:00",
+      "21:30"
+    ],
+    "times_are_estimates": true
+  }
+}
